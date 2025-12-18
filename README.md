@@ -5,6 +5,15 @@ Retrieve and install these dotfiles with
     cd ~/dotfiles
     ./install.sh
 
+Update your .bashrc with the following :
+
+    if [ -f ~/dotfiles/bash_functions ]; then
+        source ~/dotfiles/bash_functions 
+    fi
+    if [ -f ~/dotfiles/bash_aliases ]; then
+        source ~/dotfiles/bash_aliases 
+    fi
+
 # Vim plugin #
 Launch vim and execute the command
 
