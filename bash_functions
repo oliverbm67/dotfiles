@@ -13,13 +13,13 @@ then
     function update_custom_prompt() {
         ## Add a git prompt
         if [ -f ${SCRIPT_DIR}/detect_git.py ]; then
-            PS1_GIT="$(python ${SCRIPT_DIR}/detect_git.py 2>&1)"
+            PS1_GIT="$(python3 ${SCRIPT_DIR}/detect_git.py 2>&1)"
         else
             PS1_GIT=""
         fi
         ## Add a python venv prompt
         if [ -f ${SCRIPT_DIR}/detect_venv.py ]; then
-            PS1_PY_VENV=$(python ${SCRIPT_DIR}/detect_venv.py 2>&1)
+            PS1_PY_VENV=$(python3 ${SCRIPT_DIR}/detect_venv.py 2>&1)
         else
             PS1_PY_VENV=""
         fi
