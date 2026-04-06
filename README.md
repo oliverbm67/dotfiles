@@ -25,6 +25,10 @@ Installing pylint is required for the plugin to work
 
     pip install pylint
 
+# Neovim #
+2 available files for full plugin system based on kickstart.vim or minimal one
+to be copied in ~/.config/nvim/
+
 # Bugs and workarounds #
 ## The triangle is not displayed in the terminal ##
 The powerline fonts are probably missing, you can install them on debian-based system with
