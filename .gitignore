@@ -1,0 +1,2 @@
+## Ignore the backup directories from the installation process
+dotfiles_backup_[0-9_-]*[0-9]

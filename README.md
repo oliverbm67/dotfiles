@@ -5,29 +5,19 @@ Retrieve and install these dotfiles with
     cd ~/dotfiles
     ./install.sh
 
-Update your .bashrc with the following :
+# Tools included #
+## Terminal customization ##
+Customize bash prompt.
 
-    if [ -f ~/dotfiles/bash_functions ]; then
-        source ~/dotfiles/bash_functions 
-    fi
-    if [ -f ~/dotfiles/bash_aliases ]; then
-        source ~/dotfiles/bash_aliases 
-    fi
+## Vim ##
+Minimal vimrc, to be used without external plugin
 
-# Vim plugin #
-Launch vim and execute the command
+## Neovim ##
+Light neovim setup, requires version 0.11 at minimum
 
-    :PlugInstall
-
-to install all the plugins
-
-Installing pylint is required for the plugin to work
-
-    pip install pylint
-
-# Neovim #
-2 available files for full plugin system based on kickstart.vim or minimal one
-to be copied in ~/.config/nvim/
+## Git ##
+Provide a decent .gitconfig
+**USER ACTION REQUIRED** : Update name and email address
 
 # Bugs and workarounds #
 ## The triangle is not displayed in the terminal ##

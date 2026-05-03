@@ -1,0 +1,12 @@
+[user]
+	name = Olivier Betschi
+#	email = UPDATE_ME
+[init]
+	defaultBranch = main
+	autocrlf   = input
+	whitespace = fix
+[core]
+	editor = nvim
+[merge]
+	tool = meld
+    conflictstyle = diff3
