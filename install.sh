@@ -1,7 +1,7 @@
 # General use variables
 DOTFILE_SCRIPT_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
 # Before any modification, create a backup directory
-BACKUP_DIR="$DOTFILE_SCRIPT_DIR/dotfiles_backup_$(date +"%Y_%m_%d_%H_%M-%S")"
+BACKUP_DIR="$DOTFILE_SCRIPT_DIR/dotfiles_backup_$(date +"%Y_%m_%d_%H_%M_%S")"
 mkdir -v "$BACKUP_DIR" || { echo "Failed to create backup directory." >&2; exit 1; }
 
 ## Append the customization to bashrc with a backup first
@@ -44,20 +44,23 @@ else
 fi
 # Vim
 USER_VIMRC="$HOME/.vimrc"
-if [ -f "$USER_VIMRC" ]; then
+if [ -f "$USER_VIMRC" ] || [ -L "$USER_VIMRC" ]; then
     cp "$USER_VIMRC" "$BACKUP_DIR/.vimrc" || { echo "Error: Failed to backup vimrc" >&2; exit 1; }
+    rm "$USER_VIMRC"
 fi
-cp "$DOTFILE_SCRIPT_DIR/vim/.vimrc" "$USER_VIMRC"
+ln -s "$DOTFILE_SCRIPT_DIR/vim/.vimrc" "$USER_VIMRC"
 # Neovim
 USER_NVIM="$HOME/.config/nvim"
-if [ -d "$USER_NVIM" ]; then
+if [ -d "$USER_NVIM" ] || [ -L "$USER_NVIM" ]; then
     cp -r "$USER_NVIM" "$BACKUP_DIR/nvim" || { echo "Error: Failed to backup nvim config." >&2; exit 1; }
+    rm -r "$USER_NVIM"
 fi
-cp -r "$DOTFILE_SCRIPT_DIR/nvim" "$USER_NVIM"
+ln -s "$DOTFILE_SCRIPT_DIR/nvim" "$USER_NVIM"
 # Git
 USER_GIT="$HOME/.gitconfig"
-if [ -f "$USER_GIT" ]; then
+if [ -f "$USER_GIT" ] || [ -L "$USER_GIT" ]; then
     cp "$USER_GIT" "$BACKUP_DIR/.gitconfig" || { echo "Error: Failed to backup gitconfig." >&2; exit 1; }
+    rm "$USER_GIT"
 fi
-cp -r "$DOTFILE_SCRIPT_DIR/nvim" "$USER_NVIM"
+ln -s "$DOTFILE_SCRIPT_DIR/git/.gitconfig" "$USER_GIT"
 
