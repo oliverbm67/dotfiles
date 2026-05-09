@@ -78,7 +78,7 @@
 ##
 bash_prompt_command() {
 	# How many characters of the $PWD should be kept
-	local pwdmaxlen=25
+	local pwdmaxlen=40
 
 	# Indicate that there has been dir truncation
 	local trunc_symbol=".."
@@ -275,6 +275,7 @@ bash_prompt() {
 	local PROMT_PWD=$"$TEXT_FORMAT_3 \${NEW_PWD} "
     local PROMT_GIT=$"$TEXT_FORMAT_4 $1 "
     local PROMT_PY_VENV=$"$TEXT_FORMAT_5 $2 "
+    local PROMT_LINE2=$"$PROMT_FORMAT \n[\j] "
 	local PROMT_INPUT=$"$PROMT_FORMAT "
 
 
@@ -325,7 +326,7 @@ bash_prompt() {
 	## Cleanup of the 2 extra inputs if not used                              ##
 	############################################################################
     
-    if [ -z "$1" ] && [ -z "$2"]; then
+    if [ -z "$1" ] && [ -z "$2" ]; then
         SEPARATOR_4=""
         SEPARATOR_5=""
         PROMT_PY_VENV=""
@@ -361,7 +362,7 @@ bash_prompt() {
 	## BASH PROMT                                                             ##
 	## Generate promt and remove format from the rest                         ##
 	############################################################################
-	PS1="$TITLEBAR\n${PROMT_USER}${SEPARATOR_1}${PROMT_HOST}${SEPARATOR_2}${PROMT_PWD}${SEPARATOR_3}${PROMT_GIT}${SEPARATOR_4}${PROMT_PY_VENV}${SEPARATOR_5}${PROMT_INPUT}"
+	PS1="$TITLEBAR\n${PROMT_USER}${SEPARATOR_1}${PROMT_HOST}${SEPARATOR_2}${PROMT_PWD}${SEPARATOR_3}${PROMT_GIT}${SEPARATOR_4}${PROMT_PY_VENV}${SEPARATOR_5}${PROMT_LINE2}${PROMT_INPUT}"
 
 	
 
