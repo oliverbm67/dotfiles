@@ -176,8 +176,31 @@ end
 
 setup_dynamic_statusline()
 
+-- ripgrep integration
+vim.opt.grepprg =
+    "rg --vimgrep --smart-case --hidden " ..
+    "--glob '!node_modules' " ..
+    "--glob '!.git' " ..
+    "--glob '!dist' " ..
+    "--glob '!build'"
+vim.keymap.set("n", "<leader>g", function()
+    vim.cmd("silent grep! " .. vim.fn.input("Grep > "))
+    vim.cmd("copen")
+end)
+
+-- Let find search look into subdirectories
+vim.opt.path:append("**")
+vim.opt.wildignore:append({
+    "*/node_modules/*",
+    "*/dist/*",
+    "*/build/*",
+    "*/target/*",
+    "*/.git/*",
+})
+
 -- autocompletion
 vim.opt.wildmenu = true         -- command-line completion
+vim.opt.wildmode = "longest:full,full"
 
 --vim.o.completeopt = 'menu,popup,menuone,preinsert,preview'
 vim.o.completeopt = 'popup,menuone,noselect'

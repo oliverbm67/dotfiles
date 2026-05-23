@@ -17,3 +17,6 @@ gt / gT
 :tabclose
 ### Open netrw in a new tab ###
 :Te
+### Integrated grep ###
+<leader>g
+then type your search
