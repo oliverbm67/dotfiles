@@ -20,3 +20,10 @@ gt / gT
 ### Integrated grep ###
 <leader>g
 then type your search
+## LSP ##
+### Formatting the file ###
+In normal mode, space lf
+### Take suggestion from autocomplete ###
+TAB
+### Help / docstring ###
+On top of the keyword then space h

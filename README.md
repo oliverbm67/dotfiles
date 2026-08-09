@@ -13,7 +13,7 @@ Customize bash prompt.
 Minimal vimrc, to be used without external plugin
 
 ## Neovim ##
-Light neovim setup, requires version 0.11 at minimum
+Light neovim setup, requires version 0.12 at minimum
 
 ## Git ##
 Provide a decent .gitconfig
